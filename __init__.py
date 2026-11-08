@@ -1823,7 +1823,7 @@ def purge_artists_cache():
     today = datetime.date.today().strftime("%Y-%m-%d")
     if today > SharedVars.purge_artists_last_run:
         SharedVars.purge_artists_last_run = today
-        SharedVars.api.plugin_config[OPT_PURGE_LAST_CHECKED] = today
+        SharedVars.api.plugin_persist[OPT_PURGE_LAST_CHECKED] = today
         days = SharedVars.purge_artists_older_than
         count = DatabaseUtils.purge_old_artists(days)
         # DataCache.clear_cache()
@@ -1905,7 +1905,7 @@ def enable(api: PluginApi) -> None:
         title=api.tr("ui.option.title.purge_older_than", "Purge artist records age"),
         in_profile=True,
     )
-    api.plugin_config.register_option(OPT_PURGE_LAST_CHECKED, '2026-01-01')
+    api.plugin_persist.register_option(OPT_PURGE_LAST_CHECKED, '2026-01-01')
 
     # Migrate settings from 2.x version if available
     migrate_settings(api)
@@ -1930,8 +1930,7 @@ def enable(api: PluginApi) -> None:
     SharedVars.verbose_log_enabled = api.plugin_config[OPT_VERBOSE_LOG]
     SharedVars.purge_artists_cache = api.plugin_config[OPT_PURGE_ARTISTS]
     SharedVars.purge_artists_older_than = api.plugin_config[OPT_PURGE_ARTISTS_OLDER_THAN]
-    SharedVars.purge_artists_last_run = api.plugin_config[OPT_PURGE_LAST_CHECKED]
-    api.plugin_config[OPT_PURGE_LAST_CHECKED] = SharedVars.purge_artists_last_run
+    SharedVars.purge_artists_last_run = api.plugin_persist[OPT_PURGE_LAST_CHECKED]
     SharedVars.track_variables_registered = False
 
     if SharedVars.use_persistent_cache:
@@ -1955,7 +1954,6 @@ def enable(api: PluginApi) -> None:
     if api.plugin_config[OPT_PROCESS_TRACKS]:
         register_track_variables()
 
-    # QTimer.singleShot(10000, purge_artists_cache)
     purge_artists_cache()
 
 
@@ -1965,29 +1963,31 @@ def disable():
 
 
 def migrate_settings(api: PluginApi) -> None:
-    """Migrate Picard 2.x settings if available.
+    """Migrate settings from prior versions if available.
 
     Args:
         api (PluginApi): The api for the plugin.
     """
-    if api.global_config.setting.raw_value('aad_process_tracks') is None:
-        return
+    # Migrate Picard 2.x settings if available.
+    if api.global_config.setting.raw_value('aad_process_tracks') is not None:
+        api.logger.info("Migrating settings from 2.x version.")
 
-    api.logger.info("Migrating settings from 2.x version.")
+        mapping = [
+            ('aad_process_tracks', OPT_PROCESS_TRACKS, bool),
+            ('aad_area_county', OPT_AREA_COUNTY, bool),
+            ('aad_area_municipality', OPT_AREA_MUNICIPALITY, bool),
+            ('aad_area_subdivision', OPT_AREA_SUBDIVISION, bool),
+        ]
 
-    mapping = [
-        ('aad_process_tracks', OPT_PROCESS_TRACKS, bool),
-        ('aad_area_county', OPT_AREA_COUNTY, bool),
-        ('aad_area_municipality', OPT_AREA_MUNICIPALITY, bool),
-        ('aad_area_subdivision', OPT_AREA_SUBDIVISION, bool),
-    ]
+        for old_key, new_key, qtype in mapping:
+            if api.global_config.setting.raw_value(old_key) is None:
+                api.logger.debug(
+                    "No old setting for key: '%s'",
+                    old_key,
+                )
+                continue
+            api.plugin_config[new_key] = api.global_config.setting.raw_value(old_key, qtype=qtype)
+            api.global_config.setting.remove(old_key)
 
-    for old_key, new_key, qtype in mapping:
-        if api.global_config.setting.raw_value(old_key) is None:
-            api.logger.debug(
-                "No old setting for key: '%s'",
-                old_key,
-            )
-            continue
-        api.plugin_config[new_key] = api.global_config.setting.raw_value(old_key, qtype=qtype)
-        api.global_config.setting.remove(old_key)
+    # Remove purge last checked date from settings (now stored in persist)
+    api.plugin_config.remove(OPT_PURGE_LAST_CHECKED)
