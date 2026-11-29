@@ -273,9 +273,6 @@ class ArtistDetailsPlugin:
     album_area_requests: dict[str, set] = {}
     """Dictionary of the outstanding area requests by album MBID"""
 
-    has_debug_if = False
-    """PluginAPI logger supports `debug_if()`"""
-
     @classmethod
     def _debug_logger(cls, text: str) -> None:
         """Debug logging helper to only log when verbose logging is enabled.
@@ -1915,7 +1912,6 @@ def enable(api: PluginApi) -> None:
     FileFilters.initialize()
 
     plugin = ArtistDetailsPlugin
-    plugin.has_debug_if = hasattr(api.logger, 'debug_if')
 
     # Register the plugin to run at a high priority.
     api.register_album_metadata_processor(plugin.make_album_vars, priority=100)
