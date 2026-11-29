@@ -37,6 +37,8 @@ def is_valid_mbid(mbid: str) -> bool:
     Returns:
         bool: True if the MBID matches the proper format, otherwise False.
     """
+    if mbid is None or not isinstance(mbid, str):
+        return False
     return bool(RE_MBID.match(mbid))
 
 
@@ -49,6 +51,8 @@ def is_valid_country_code(code: str) -> bool:
     Returns:
         bool: True if the code matches the proper two-character format, otherwise False.
     """
+    if code is None or not isinstance(code, str):
+        return False
     return bool(RE_COUNTRY_CODE.match(code))
 
 
