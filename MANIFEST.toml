@@ -1,8 +1,8 @@
-uuid = "81fd1f5f-f723-498f-a82e-17fb4163c83a"
-name = "Additional Artists Details"
-authors = ["Bob Swift"]
-description = "This plugin provides specialized album and track variables with artist details for use in tagging and naming scripts."
 api = ['3.0']
+authors = ["Bob Swift"]
+categories = ["metadata"]
+description = "This plugin provides specialized album and track variables with artist details for use in tagging and naming scripts."
+homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/additional_artists_details/user_guide.html"
 license = "GPL-2.0-or-later"
 license_url = "https://www.gnu.org/licenses/gpl-2.0.html"
 long_description = """
@@ -11,19 +11,15 @@ additional calls to the MusicBrainz API for the artist and area information, and
 noticable when there are many different album or track artists, such as on a [Various Artists] release. There is an option to disable track
 artist processing, which can significantly increase the processing speed if you are only interested in album artist details.
 """
-categories = ["metadata"]
-homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/additional_artists_details/user_guide.html"
+name = "Additional Artists Details"
 report_bugs_to = "https://github.com/rdswift/picard-plugin-additional-artists-details/issues"
-
-[name_i18n]
-de = "Weitere Details zu den Künstlern"
-fr = "Informations supplémentaires sur les artistes"
-zh_CN = "附加艺术家详细信息"
+uuid = "81fd1f5f-f723-498f-a82e-17fb4163c83a"
 
 [description_i18n]
 de = "Dieses Plugin stellt spezielle Album- und Titelvariablen mit Künstlerinformationen zur Verwendung in Tagging- und Benennungsskripten bereit."
 fr = "Ce plugin fournit des variables spécifiques aux albums et aux morceaux, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage."
 zh_CN = "此插件提供具有艺术家详细信息的专用专辑和音轨变量，用于标签和命名脚本。"
+sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање."
 
 [long_description_i18n]
 de = """
@@ -36,3 +32,11 @@ wodurch die Verarbeitungsgeschwindigkeit erheblich gesteigert werden kann, wenn 
 
 fr = "Ce plugin fournit des variables spécialisées pour les albums et les pistes, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage. Notez que cela génère des appels supplémentaires à l'API MusicBrainz pour obtenir les informations sur les artistes et la région, ce qui ralentit le traitement. Ce ralentissement sera particulièrement perceptible lorsqu'il y a de nombreux artistes différents pour les albums ou les pistes, comme c'est le cas sur un album [Various Artists]. Une option permet de désactiver le traitement des artistes de pistes, ce qui peut augmenter considérablement la vitesse de traitement si vous ne vous intéressez qu'aux informations sur l'artiste de l'album."
 zh_CN = "此插件提供具有艺术家详细信息的专用专辑和音轨变量，用于标签和命名脚本。请注意，这会为艺术家和地区信息创建额外的 MusicBrainz API 调用，并会减慢处理速度。当有大量不同的专辑或音轨艺术家时，例如在 [Various Artists] 发行品上，这种情况会特别明显。有一个选项可以禁用音轨艺术家处理，如果您只对专辑艺术家详细信息感兴趣，这可以显著提高处理速度。"
+sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање. Имајте на уму да ово креира додатне MusicBrainz API позиве за информације о уметнику и области, па ће се зато успорити обрада. Ове ће се посебно јасно примећивати када постоји много различитих уметника албума или нумере, као што је случај на [Разни уметници] издању. Постоји опција за искључивање обраде уметника нумере, што може значајно да убрза обраду у случају када вас интересују само детаљи о уметнику албума."
+
+[name_i18n]
+de = "Weitere Details zu den Künstlern"
+fr = "Informations supplémentaires sur les artistes"
+zh_CN = "附加艺术家详细信息"
+sr = "Детаљи о додатним уметницима"
+
