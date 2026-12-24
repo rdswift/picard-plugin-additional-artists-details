@@ -30,13 +30,13 @@ beispielsweise bei einer Veröffentlichung von [Various Artists]. Es gibt eine O
 wodurch die Verarbeitungsgeschwindigkeit erheblich gesteigert werden kann, wenn Sie nur an den Details zum Albuminterpreten interessiert sind.
 """
 
-fr = "Ce plugin fournit des variables spécialisées pour les albums et les pistes, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage. Notez que cela génère des appels supplémentaires à l'API MusicBrainz pour obtenir les informations sur les artistes et la région, ce qui ralentit le traitement. Ce ralentissement sera particulièrement perceptible lorsqu'il y a de nombreux artistes différents pour les albums ou les pistes, comme c'est le cas sur un album [Various Artists]. Une option permet de désactiver le traitement des artistes de pistes, ce qui peut augmenter considérablement la vitesse de traitement si vous ne vous intéressez qu'aux informations sur l'artiste de l'album."
+fr = "Ce plugin fournit des variables spécialisées pour les albums et les pistes, ainsi que des informations sur les artistes, destinées à être utilisées dans les scripts de balisage et de nommage. Notez que cela génère des appels supplémentaires à l'API MusicBrainz pour obtenir les informations sur les artistes et la région, ce qui ralentit le traitement. Ce ralentissement sera particulièrement perceptible lorsqu'il y a de nombreux artistes différents pour les albums ou les pistes, comme c'est le cas sur un album [Various Artists]. Une option permet de désactiver le traitement des artistes de pistes, ce qui peut augmenter considérablement la vitesse de traitement si vous ne vous intéressez qu'aux informations sur l'artiste de l'album.\n\n*Traduit à l'aide de DeepL*"
 zh_CN = "此插件提供具有艺术家详细信息的专用专辑和音轨变量，用于标签和命名脚本。请注意，这会为艺术家和地区信息创建额外的 MusicBrainz API 调用，并会减慢处理速度。当有大量不同的专辑或音轨艺术家时，例如在 [Various Artists] 发行品上，这种情况会特别明显。有一个选项可以禁用音轨艺术家处理，如果您只对专辑艺术家详细信息感兴趣，这可以显著提高处理速度。"
-sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање. Имајте на уму да ово креира додатне MusicBrainz API позиве за информације о уметнику и области, па ће се зато успорити обрада. Ове ће се посебно јасно примећивати када постоји много различитих уметника албума или нумере, као што је случај на [Разни уметници] издању. Постоји опција за искључивање обраде уметника нумере, што може значајно да убрза обраду у случају када вас интересују само детаљи о уметнику албума."
+sr = "Овај додатак обезбеђује специјализоване променљиве албума и нумере са детаљима о уметнику, намењене за употребу у скриптама за означавање и именовање. Имајте на уму да ово креира додатне MusicBrainz API позиве за информације о уметнику и области, па ће се зато успорити обрада. Ове ће се посебно јасно примећивати када постоји много различитих уметника албума или нумере, као што је случај на [Разни уметници] издању. Постоји опција за искључивање обраде уметника нумере, што може значајно да убрза обраду у случају када вас интересују само детаљи о уметнику албума.\n\n*Превео Иван Пешић*"
 
 [name_i18n]
 de = "Weitere Details zu den Künstlern"
 fr = "Informations supplémentaires sur les artistes"
 zh_CN = "附加艺术家详细信息"
-sr = "Детаљи о додатним уметницима"
+sr = "Додатни детаљи о уметницима"
 
